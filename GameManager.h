@@ -1,9 +1,9 @@
-#pragma once
+ï»¿#pragma once
 #include <memory>
 #include "GameState.h"
 
 /// <summary>
-/// ŠÇ—ƒNƒ‰ƒX@ƒQ[ƒ€‚Ìó‘Ô‚ğŠÇ—‚·‚é
+/// ç®¡ç†ã‚¯ãƒ©ã‚¹ã€€ã‚²ãƒ¼ãƒ ã®çŠ¶æ…‹ã‚’ç®¡ç†ã™ã‚‹
 /// </summary>
 class GameManager
 {
@@ -11,7 +11,9 @@ class GameManager
 	bool isRunning;
 	float gametime;
 
-	//	ƒVƒ“ƒOƒ‹ƒgƒ“‚É‚·‚é‚½‚ßƒRƒ“ƒXƒgƒ‰ƒNƒ^‚ğprivate
+	int lastKey = 0;
+
+	//	ã‚·ãƒ³ã‚°ãƒ«ãƒˆãƒ³ã«ã™ã‚‹ãŸã‚ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿ã‚’private
 	GameManager()
 		: isRunning(true), gametime(0.0f), currentState(nullptr)
 	{
@@ -19,20 +21,24 @@ class GameManager
 	}
 public:
 
-	// 1ŒÂ‚¾‚¯GameManager‚ğæ“¾‚·‚éiƒVƒ“ƒOƒ‹ƒgƒ“j
+	// 1å€‹ã ã‘GameManagerã‚’å–å¾—ã™ã‚‹ï¼ˆã‚·ãƒ³ã‚°ãƒ«ãƒˆãƒ³ï¼‰
 	static GameManager& GetInstance()
 	{
 		static GameManager instance;
 		return instance;
 	}
 
-	// ƒRƒs[‹Ö~
+	// ã‚³ãƒ”ãƒ¼ç¦æ­¢
 	GameManager(const GameManager&) = delete;
 	GameManager& operator=(const GameManager&) = delete;
 
 
 	void ChangeState(std::unique_ptr<GameState> newState);
-
 	void Update(float deltaTime);
+
+	//	ç”»é¢é–‰ã˜ã‚‹å‡¦ç†
+	void Quit() { isRunning = false; }
+	bool IsRunning() const { return isRunning; }
+	int GetLastKey() const { return lastKey; }
 
 };

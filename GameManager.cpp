@@ -1,4 +1,4 @@
-#include "GameManager.h"
+﻿#include "GameManager.h"
 
 void GameManager::ChangeState(std::unique_ptr<GameState> newState)
 {
@@ -15,9 +15,23 @@ void GameManager::ChangeState(std::unique_ptr<GameState> newState)
 
 void GameManager::Update(float deltaTime)
 {
+	// ESCで終了
+	if (_kbhit())
+	{
+		int key = _getch();
+		if (key == 27)		// ESCキー
+		{
+			Quit();
+			return;
+		}
+		
+		lastKey = key;
+	}
+
 	gametime += deltaTime;
 	if (currentState)
 	{
 		currentState->Update(this, deltaTime);
 	}
+	lastKey = 0;
 }

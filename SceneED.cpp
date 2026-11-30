@@ -1,20 +1,23 @@
-#include "SceneED.h"
+ï»¿#include "SceneED.h"
 #include "SceneOP.h"
 #include "GameManager.h"
 
 void SceneED::Enter()
 {
-	std::cout << "ƒGƒ“ƒfƒBƒ“ƒO‰æ–Ê" << std::endl;
-	std::cout << "ƒL[‚ð‰Ÿ‚µ‚Äƒ^ƒCƒgƒ‹‚Ö" << std::endl;
+	std::cout << "ã‚¨ãƒ³ãƒ‡ã‚£ãƒ³ã‚°ç”»é¢" << std::endl;
+	std::cout << "ã‚­ãƒ¼ã‚’æŠ¼ã—ã¦ã‚¿ã‚¤ãƒˆãƒ«ã¸" << std::endl;
 }
 
 void SceneED::Update(GameManager* manager, float deltaTime)
 {
-	std::cin.get();
-	manager->ChangeState(std::make_unique<SceneOP>());
+	if (manager->GetLastKey() == '\r')
+	{
+		manager->ChangeState(std::make_unique<SceneOP>());
+		return;
+	}
 }
 
 void SceneED::Exit()
 {
-	std::cout << "\nƒ^ƒCƒgƒ‹‰æ–Ê‚ÉˆÚs" << std::endl;
+	std::cout << "\nã‚¿ã‚¤ãƒˆãƒ«ç”»é¢ã«ç§»è¡Œ" << std::endl;
 }

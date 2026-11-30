@@ -1,20 +1,36 @@
-#include "SceneGame.h"
+ï»¿#include "SceneGame.h"
 #include "SceneED.h"
+#include "SceneOP.h"
 #include "GameManager.h"
 
 void SceneGame::Enter()
 {
-	std::cout << "ƒQ[ƒ€‰æ–Ê" << std::endl;
-	std::cout << "ƒL[‚ð‰Ÿ‚µ‚ÄƒGƒ“ƒfƒBƒ“ƒO‚Ö" << std::endl;
+	std::cout << "ã‚²ãƒ¼ãƒ ç”»é¢" << std::endl;
+	std::cout << "ã‚­ãƒ¼ã‚’æŠ¼ã—ã¦ã‚¨ãƒ³ãƒ‡ã‚£ãƒ³ã‚°ã¸" << std::endl;
 }
 
 void SceneGame::Update(GameManager* manager, float deltaTime)
 {
-	std::cin.get();
-	manager->ChangeState(std::make_unique<SceneED>());
+	key = manager->GetLastKey();
+
+	//	Rã‚­ãƒ¼ã§ã‚¿ã‚¤ãƒˆãƒ«ç”»é¢ã¸
+	if (key == 'r' || key == 'R')
+	{
+		manager->ChangeState(std::make_unique<SceneOP>());
+		return;
+	}
+	if (key == '\r')
+	{
+		manager->ChangeState(std::make_unique<SceneED>());
+		return;
+	}
 }
 
 void SceneGame::Exit()
 {
-	std::cout << "\nƒGƒ“ƒfƒBƒ“ƒO‰æ–Ê‚ÉˆÚs" << std::endl;
+	if(key=='\r')
+		std::cout << "\nã‚¨ãƒ³ãƒ‡ã‚£ãƒ³ã‚°ç”»é¢ã«ç§»è¡Œ" << std::endl;
+
+	if (key == 'r'||key=='R')
+		std::cout << "\nã‚¿ã‚¤ãƒˆãƒ«ç”»é¢ã«æˆ»ã‚‹" << std::endl;
 }
