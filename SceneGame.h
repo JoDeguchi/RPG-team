@@ -1,11 +1,15 @@
 ﻿#pragma once
 #include "GameState.h"
+#include "Map.h"
 
 class GameManager;
 
 class SceneGame : public GameState
 {
 private:
+
+	Map map;
+
 	int key;
 public:
 	void Enter() override;
@@ -16,6 +20,6 @@ public:
 
 	const std::string GetName() const override
 	{
-		return "Result";
+		return "Game";
 	}
 };

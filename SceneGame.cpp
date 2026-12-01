@@ -5,9 +5,14 @@
 
 void SceneGame::Enter()
 {
+	key = 0;
+	map.Init();		//	1Fからスタート
+
 	std::cout << "ゲーム画面" << std::endl;
-	std::cout << "キーを押してエンディングへ" << std::endl;
+	std::cout << "Enter：次の階へ / R：タイトルへ / ESC：終了" << std::endl;
+	map.Draw();
 }
+
 
 void SceneGame::Update(GameManager* manager, float deltaTime)
 {
@@ -19,10 +24,18 @@ void SceneGame::Update(GameManager* manager, float deltaTime)
 		manager->ChangeState(std::make_unique<SceneOP>());
 		return;
 	}
+
 	if (key == '\r')
 	{
-		manager->ChangeState(std::make_unique<SceneED>());
-		return;
+		//	10Fでさらに Enter → エンディング（本来はボス撃破時に遷移）
+		if (map.IsLastStage())
+		{
+			manager->ChangeState(std::make_unique<SceneED>());
+			return;
+		}
+
+		map.NextStage();
+		map.Draw();
 	}
 }
 
