@@ -138,6 +138,9 @@
     <ClInclude Include="SceneGame.h" />
     <ClInclude Include="SceneOP.h" />
   </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Enemy.h" />
+  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
