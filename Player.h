@@ -56,7 +56,7 @@ public:
 
     int exp = 0;
 
-    int gold = 15;
+    int gold = 0;
 
     int potions = 2;
 
