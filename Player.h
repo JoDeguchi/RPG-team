@@ -1,0 +1,69 @@
+#pragma once
+#include <iostream>
+
+#include <string>
+
+#include <vector>
+
+#include <array>
+
+#include <algorithm>
+
+// ==============================
+
+// データテーブル
+
+// ==============================
+class Character
+
+{
+
+public:
+
+    std::string name;
+
+    int maxHp;
+
+    int hp;
+
+    int attack;
+
+    int def;
+
+    int mp;
+
+    Character(const std::string& n, int maxHpValue, int attackValue, int defValue, int mpValue);
+
+    bool IsAlive() const;
+
+    int TakeDamage(int damage);
+
+};
+// ==============================
+
+// プレイヤー
+
+// ==============================
+
+
+class Player : public Character
+
+{
+
+public:
+
+    int level = 1;
+
+    int exp = 0;
+
+    int gold = 15;
+
+    int potions = 2;
+
+    explicit Player(const std::string& name);
+
+    void GainExp(int amount);
+
+    //bool UsePotion();
+
+};
