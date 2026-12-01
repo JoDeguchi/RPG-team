@@ -7,7 +7,6 @@
 using namespace std;
 
 //　敵のステータス
-
 struct EnemyData{
 
 	int id;
@@ -24,6 +23,7 @@ struct EnemyData{
 
 };
 
+//　敵テーブル
 EnemyData enemyTable[] =
 {
 	{1, "1", 0, 0,0,0},
@@ -38,6 +38,7 @@ EnemyData enemyTable[] =
 	{10,"10",0, 0,0,0}
 };
 
+//　敵クラス
 class Enemy
 {
 public:
