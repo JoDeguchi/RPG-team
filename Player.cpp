@@ -28,7 +28,7 @@ int Character::TakeDamage(int damage)
 }
 
 Player::Player(const std::string& name)
-    : Character(name, 100, 12, 4, 30)
+    : Character(name, 30, 5, 5, 10)
 {
 
 }
