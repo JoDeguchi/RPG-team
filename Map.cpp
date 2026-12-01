@@ -40,7 +40,7 @@ void Map::Draw()
 			std::cout << "ステージタイプ: 戦闘" << std::endl;
 			break;
 		case Stage::Shop:
-			std::cout << "ステージタイプ: ショップ" << std::endl;
+			std::cout << "ステージタイプ: 戦闘後ショップ" << std::endl;
 			break;
 		case Stage::BossBattle:
 			std::cout << "ステージタイプ: ボス戦" << std::endl;
