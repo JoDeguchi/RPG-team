@@ -3,6 +3,10 @@
 #include "GameManager.h"
 #include "SceneOP.h"
 
+
+
+
+
 int main()
 {
 	//	シングルトンパターンを使用してGameManagerのインスタンスを取得
