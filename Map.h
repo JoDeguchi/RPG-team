@@ -1,6 +1,6 @@
-#pragma once
+﻿#pragma once
 
-#define STAGE_MAX 10	//	�X�e�[�W10F�܂�
+#define STAGE_MAX 10	//	ステージ10Fまで
 
 enum class Stage
 {
@@ -11,28 +11,38 @@ enum class Stage
 };
 
 /// <summary>
-/// �}�b�v�i�X�e�[�W�j�N���X
+/// マップ（ステージ）クラス
 /// </summary>
 class Map
 {
 private:
-	//	������X�e�[�W�ԍ�
+	//	今いるステージ番号
 	int currentStage = 0;	
+	//	戦闘後のショップにいるか（３F、６F、９F）
+	bool inShop = false;		
 
 public:
 
-	//	������
+	//	初期化
 	void Init();		
-	//	���̃X�e�[�W�֐i��
-	bool NextStage();	
-	//	�`��
-	void Draw() ;		
-
-	//	�K�̎�ށi3,6,9=�V���b�v,10=�{�X,����ȊO=�퓬�j
+	//	次のステージへ進む
+	bool NextStage();		
+	//	階の種類（3,6,9=戦闘後ショップ,10=ボス,それ以外=戦闘）
 	Stage GetStageType();
-
-	//	���ǂ��̃X�e�[�W�ɂ��邩�擾
+	//	今どこのステージにいるか取得
 	int GetCurrentStage() const { return currentStage; }
-	//	�Ō�̃X�e�[�W���ǂ���
+	//	最後のステージかどうか
 	bool IsLastStage() const { return currentStage >= STAGE_MAX; }
+
+	//	この階の戦闘後にショップがいるかどうか
+	bool HasShopAfterBattle() const;  
+	//	ショップにいたらtrueを返す
+	bool IsInShop() const { return inShop; }
+	//	別のクラスでも使えるよう変数を関数に入れる
+	void EnterShop() { inShop = true; }
+	void ExitShop()	 { inShop = false; }
+
+	//	描画
+	void Draw();
+
 };

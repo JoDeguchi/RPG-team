@@ -20,6 +20,6 @@ void SceneOP::Update(GameManager* manager, float deltaTime)
 
 void SceneOP::Exit()
 {
-	std::cout << "\nゲーム画面に移行" << std::endl;
+	std::cout << "↓" << std::endl;
 }
 

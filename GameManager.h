@@ -20,7 +20,6 @@ class GameManager
 
 	}
 public:
-
 	// 1個だけGameManagerを取得する（シングルトン）
 	static GameManager& GetInstance()
 	{
@@ -31,8 +30,7 @@ public:
 	// コピー禁止
 	GameManager(const GameManager&) = delete;
 	GameManager& operator=(const GameManager&) = delete;
-
-
+	//	ステート切替
 	void ChangeState(std::unique_ptr<GameState> newState);
 	void Update(float deltaTime);
 
