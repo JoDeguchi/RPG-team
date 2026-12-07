@@ -1,49 +1,60 @@
-#include "Map.h"
+ï»¿#include "Map.h"
 #include <iostream>
 
 void Map::Init()
 {
+	//	ã‚¹ãƒ†ãƒ¼ã‚¸ï¼‘Fã‹ã‚‰é–‹å§‹
 	currentStage = 1;
+	inShop = false;	
 }
 
 bool Map::NextStage()
 {
+	//	æœ€å¾Œã®ã‚¹ãƒ†ãƒ¼ã‚¸ãªã‚‰é€²ã‚ãªã„
 	if (IsLastStage())
 	{
 		return false;
 	}
+	//	ã‚¹ãƒ†ãƒ¼ã‚¸ã‚’é€²ã‚ã‚‹
 	currentStage++;
+
 	return true;
 }
 
 Stage Map::GetStageType()
 {
-	//	ƒXƒe[ƒW‚É‚æ‚Á‚ÄAí“¬‚©ƒVƒ‡ƒbƒv‚©ƒ{ƒXí‚©‚ğ•Ô‚·
-	if(currentStage==STAGE_MAX) 
-		return Stage::BossBattle;
-
-	else if (currentStage % 3 == 0)
+	//	ã‚¹ãƒ†ãƒ¼ã‚¸ã«ã‚ˆã£ã¦ã€æˆ¦é—˜ã‹ã‚·ãƒ§ãƒƒãƒ—ã‹ãƒœã‚¹æˆ¦ã‹ã‚’è¿”ã™
+	// ã‚·ãƒ§ãƒƒãƒ—ä¸­ãªã‚‰ã‚·ãƒ§ãƒƒãƒ—
+	if (inShop)
 		return Stage::Shop;
 
-	else
-		return Stage::Battle;
+	if (currentStage == STAGE_MAX)
+		return Stage::BossBattle;
+
+	return Stage::Battle;
 }	
+
+// 3, 6, 9éšã®æˆ¦é—˜å¾Œã«ã‚·ãƒ§ãƒƒãƒ—
+bool Map::HasShopAfterBattle() const
+{
+	return (currentStage == 3 || currentStage == 6 || currentStage == 9);
+}
 
 void Map::Draw()
 {
-	std::cout << "Œ»İ‚ÌƒXƒe[ƒW: " << currentStage <<"F" <<std::endl;
+	std::cout << "\nç¾åœ¨ã®ã‚¹ãƒ†ãƒ¼ã‚¸: " << currentStage <<"F" <<std::endl;
 
-	//	ƒXƒe[ƒWƒ^ƒCƒv‚Ì•\¦
+	//	ã‚¹ãƒ†ãƒ¼ã‚¸ã‚¿ã‚¤ãƒ—ã®è¡¨ç¤º
 	switch (GetStageType())
 	{
 		case Stage::Battle:
-			std::cout << "ƒXƒe[ƒWƒ^ƒCƒv: í“¬" << std::endl;
+			std::cout << "ã‚¹ãƒ†ãƒ¼ã‚¸ã‚¿ã‚¤ãƒ—: æˆ¦é—˜" << std::endl;
 			break;
 		case Stage::Shop:
-			std::cout << "ƒXƒe[ƒWƒ^ƒCƒv: ƒVƒ‡ƒbƒv" << std::endl;
+			std::cout << "ã‚¹ãƒ†ãƒ¼ã‚¸ã‚¿ã‚¤ãƒ—: ã‚·ãƒ§ãƒƒãƒ—" << std::endl;
 			break;
 		case Stage::BossBattle:
-			std::cout << "ƒXƒe[ƒWƒ^ƒCƒv: ƒ{ƒXí" << std::endl;
+			std::cout << "ã‚¹ãƒ†ãƒ¼ã‚¸ã‚¿ã‚¤ãƒ—: ãƒœã‚¹æˆ¦" << std::endl;
 			break;
 	}
 }

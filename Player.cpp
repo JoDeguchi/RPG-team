@@ -28,7 +28,23 @@ int Character::TakeDamage(int damage)
 }
 
 Player::Player(const std::string& name)
-    : Character(name, 100, 12, 4, 30)
+    : Character(name, 30, 5, 5, 10)
 {
 
+}
+void Player::GainExp(int amount)
+{
+    exp += amount;
+ //  レベルアップした時の処理
+   while (exp >= level * 20)
+ {
+    exp -= level * 20;
+    ++level;
+    maxHp += 10;
+    attack += 3;
+    def += 2;
+    hp = maxHp;
+    mp = 30;
+     // std::cout << "レベルアップ！ Lv." << level << "\n";
+ }
 }
