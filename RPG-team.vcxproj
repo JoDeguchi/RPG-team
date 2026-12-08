@@ -126,6 +126,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="GameManager.cpp" />
+    <ClCompile Include="Magic.cpp" />
     <ClCompile Include="Map.cpp" />
     <ClCompile Include="Player.cpp" />
     <ClCompile Include="RPG-team.cpp" />
@@ -136,6 +137,7 @@
   <ItemGroup>
     <ClInclude Include="GameManager.h" />
     <ClInclude Include="GameState.h" />
+    <ClInclude Include="Magic.h" />
     <ClInclude Include="Map.h" />
     <ClInclude Include="SceneED.h" />
     <ClInclude Include="SceneGame.h" />
