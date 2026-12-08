@@ -59,7 +59,7 @@ public:
 
     int gold = 0;
 
-    int potions = 2;
+    int potions = 3;
 
     explicit Player(const std::string& name);
 
