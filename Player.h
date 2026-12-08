@@ -33,6 +33,8 @@ public:
 
     int mp;
 
+    //  プレイヤの値初期値を判定する。
+
     Character(const std::string& n, int maxHpValue, 
         int attackValue, int defValue, int mpValue);
 
