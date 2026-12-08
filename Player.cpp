@@ -1,5 +1,6 @@
 ﻿#include "Player.h"
 
+//  プレイヤーのステータスの初期値
 Character::Character(
  
     const std::string & n,
@@ -13,13 +14,16 @@ Character::Character(
     attack(attackValue),
     def(defValue),
     mp(mpValue)
-{
+    
+{}
 
-}
+//  プレイヤーが生きているかどうか
     bool Character::IsAlive() const
 {
     return hp > 0;
 }
+
+//  プレイヤーがダメージを受ける時の処理
 int Character::TakeDamage(int damage)
 {
     int actual = (std::max)(1, damage - def);
@@ -27,11 +31,14 @@ int Character::TakeDamage(int damage)
     return actual;
 }
 
+//  プレイヤーのコンストラクタ
 Player::Player(const std::string& name)
     : Character(name, 50, 30, 30, 30)
 {
 
 }
+
+//  プレイヤーが経験値を取得したときの処理
 void Player::GainExp(int amount)
 {
     exp += amount;
