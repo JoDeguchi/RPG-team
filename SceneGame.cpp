@@ -24,16 +24,16 @@ const EnemyData& SceneGame::PickEnemy(int floor) const
 	if (floor >= STAGE_MAX) return enemyTable[9];       // 魔王
 
 	int idx;
-	if (floor ==1)		idx = 0;          // スライム
-	else if (floor==2)	idx = 1;          // ゴブリン
-	else if (floor == 3)	idx = 2;          // ゴブリン・オーク
-	else if (floor == 4)	idx = 3;          // ゴブリン・オーク
-	else if (floor == 5)	idx = 4;          // ゴブリン・オーク
-	else if (floor == 6)	idx = 5;          // ゴブリン・オーク
-	else if (floor == 7)	idx = 6;          // ゴブリン・オーク
-	else if (floor == 8)	idx = 7;          // ゴブリン・オーク
-	else if (floor == 9)	idx = 8;          // ゴブリン・オーク
-	else					idx = 9;          // デフォルトはスライム
+	if (floor ==1)		idx = 0;			  // スライム
+	else if (floor==2)	idx = 1;              // ゴブリン
+	else if (floor == 3)	idx = 2;          // オーク
+	else if (floor == 4)	idx = 3;          // ゴーレム
+	else if (floor == 5)	idx = 4;          // スケルトン
+	else if (floor == 6)	idx = 5;          // Amoung sus
+	else if (floor == 7)	idx = 6;          // スケルトンキング
+	else if (floor == 8)	idx = 7;          // オークキング
+	else if (floor == 9)	idx = 8;          // ドラゴン
+	else					idx = 9;          // 魔王
 
 	return enemyTable[idx];
 }
