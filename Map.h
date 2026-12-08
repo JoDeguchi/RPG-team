@@ -19,7 +19,7 @@ private:
 	//	今いるステージ番号
 	int currentStage = 0;	
 	//	戦闘後のショップにいるか（３F、６F、９F）
-	bool inShop = false;		
+	bool inShop = false;	
 
 public:
 
