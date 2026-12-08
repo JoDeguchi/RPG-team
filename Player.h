@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #include <iostream>
 
 #include <string>
@@ -11,7 +11,7 @@
 
 // ==============================
 
-// ƒf[ƒ^ƒe[ƒuƒ‹
+// ãƒ‡ãƒ¼ã‚¿ãƒ†ãƒ¼ãƒ–ãƒ«
 
 // ==============================
 class Character
@@ -32,7 +32,8 @@ public:
 
     int mp;
 
-    Character(const std::string& n, int maxHpValue, int attackValue, int defValue, int mpValue);
+    Character(const std::string& n, int maxHpValue, 
+        int attackValue, int defValue, int mpValue);
 
     bool IsAlive() const;
 
@@ -41,7 +42,7 @@ public:
 };
 // ==============================
 
-// ƒvƒŒƒCƒ„[
+// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼
 
 // ==============================
 
@@ -63,7 +64,7 @@ public:
     explicit Player(const std::string& name);
 
     void GainExp(int amount);
-
-    //bool UsePotion();
+	//	ãƒãƒ¼ã‚·ãƒ§ãƒ³ã‚’ä½¿ã†
+    bool UsePotion();
 
 };
