@@ -56,6 +56,6 @@ bool Player::UsePotion()
     if (potions <= 0) return false;
 	//  ポーションを使用したら減らす
     --potions;
-    hp = (std::min)(maxHp, hp + 20);
+    hp = (std::min)(maxHp, hp + 40);
     return true;
 }
