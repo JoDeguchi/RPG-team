@@ -1,4 +1,4 @@
-#include "Player.h"
+ï»¿#include "Player.h"
 
 Character::Character(
  
@@ -22,20 +22,20 @@ Character::Character(
 }
 int Character::TakeDamage(int damage)
 {
-    int actual = (std::max)(0, damage - def);
+    int actual = (std::max)(1, damage - def);
     hp = (std::max)(0, hp - actual);
     return actual;
 }
 
 Player::Player(const std::string& name)
-    : Character(name, 30, 5, 5, 10)
+    : Character(name, 50, 5, 5, 10)
 {
 
 }
 void Player::GainExp(int amount)
 {
     exp += amount;
- //  ƒŒƒxƒ‹ƒAƒbƒv‚µ‚½Žž‚Ìˆ—
+ //  ãƒ¬ãƒ™ãƒ«ã‚¢ãƒƒãƒ—ã—ãŸæ™‚ã®å‡¦ç†
    while (exp >= level * 20)
  {
     exp -= level * 20;
@@ -45,6 +45,17 @@ void Player::GainExp(int amount)
     def += 2;
     hp = maxHp;
     mp = 30;
-     // std::cout << "ƒŒƒxƒ‹ƒAƒbƒvI Lv." << level << "\n";
+     // std::cout << "ãƒ¬ãƒ™ãƒ«ã‚¢ãƒƒãƒ—ï¼ Lv." << level << "\n";
  }
+}
+
+
+bool Player::UsePotion()
+{
+	//  ãƒãƒ¼ã‚·ãƒ§ãƒ³ãŒãªã„å ´åˆã¯ä½¿ç”¨ã§ããªã„
+    if (potions <= 0) return false;
+	//  ãƒãƒ¼ã‚·ãƒ§ãƒ³ã‚’ä½¿ç”¨ã—ãŸã‚‰æ¸›ã‚‰ã™
+    --potions;
+    hp = (std::min)(maxHp, hp + 40);
+    return true;
 }
