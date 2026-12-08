@@ -15,7 +15,8 @@ struct EnemyData{
 
 	int atk;
 
-	int hp;
+
+int hp;
 
 	int def;
 
