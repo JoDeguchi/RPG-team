@@ -130,12 +130,14 @@ void SceneGame::OnBattleWin(GameManager* manager)
 		//	ショップの処理
 		//---------------------------------------
 		map.EnterShop();
-//	↓　何を買うか？の選択
+		//	↓　何を買うか？の選択
 		std::cout << "\n-----[ショップ]-------------------------\n" << std::endl;
 		std::cout << "1 = ポーション(10G) |  2 = 攻撃のポーション(20G) | 3 = 防御のポーション(15G) | 4 = MPポーション" << std::endl;
 
 		//	二行目に買わない選択しを置く・
 		std::cout << "\nN = 買わない" << std::endl;
+		//	プレイヤーの所持金を表示
+		std::cout << "\n所持金: " << player.gold << "G" << std::endl;
 
 		std::cout << "\n----------------------------------------\n" << std::endl;
 
