@@ -126,8 +126,16 @@ void SceneGame::OnBattleWin(GameManager* manager)
 	// 3,6,9階の戦闘後 → ショップ
 	if (map.HasShopAfterBattle())
 	{
+		//----------------------------------------
+		//	ショップの処理
+		//---------------------------------------
 		map.EnterShop();
-		std::cout << "\nショップ：B = ポーション購入(10G) / N = 買わない" << std::endl;
+		//	↓　何を買うか？の選択
+		std::cout << "\nショップ：B = ポーション購入(10G) / " << std::endl;
+		
+		//	二行目に買わない選択しを置く・
+		std::cout << "N = 買わない" << std::endl;
+
 		map.Draw();
 		return;
 	}
