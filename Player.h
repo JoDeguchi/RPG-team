@@ -39,6 +39,8 @@ public:
 
     int TakeDamage(int damage);
 
+	int TakeMagicDamage(int damage);
+
 };
 // ==============================
 
@@ -66,5 +68,8 @@ public:
     void GainExp(int amount);
 	//	ポーションを使う
     bool UsePotion();
+
+    bool UseMagic();
+  
 
 };

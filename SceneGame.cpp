@@ -43,9 +43,10 @@ void SceneGame::ShowBattleStatus() const
 	std::cout << "\n" << player.name << " Lv." << player.level
 		<< "  HP:" << player.hp << "/" << player.maxHp
 		<< "  ポーション:" << player.potions << "個"
-		<< "  所持金:" << player.gold << "G" << std::endl;
+		<< "  所持金:" << player.gold << "G" 
+	    << "  MP:" << player.mp << std::endl;
 	std::cout << enemy->name << "  HP:" << enemy->hp << std::endl;
-	std::cout << "A：攻撃 / P：ポーション" << std::endl;
+	std::cout << "A：攻撃 / P：ポーション / M：魔法" << std::endl;
 }
 
 void SceneGame::BattleTurn(GameManager* manager)
@@ -66,7 +67,18 @@ void SceneGame::BattleTurn(GameManager* manager)
 		}
 		std::cout << "\nポーションを使った！ HPが回復した" << std::endl;
 	}
-	else
+	else if (key == 'm' || key == 'M')
+	{
+		if(!player.UseMagic())
+		{
+			std::cout << "\nMPが足りない！" << std::endl;
+			return;   // ターンは消費しない
+		}
+		int magicDamage = 10 + std::rand() % 11; // 10〜20のダメージ
+		int actualDamage = enemy->TakeMagicDamage(magicDamage);
+		std::cout << "\n魔法を使った！ " << enemy->name << "に" << actualDamage << "ダメージ" << std::endl;
+	}
+    else
 	{
 		return;   // 他のキーは無視
 	}

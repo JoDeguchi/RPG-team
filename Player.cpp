@@ -22,13 +22,20 @@ Character::Character(
 }
 int Character::TakeDamage(int damage)
 {
+
     int actual = (std::max)(1, damage - def);
+    hp = (std::max)(0, hp - actual);
+    return actual;
+}
+int Character::TakeMagicDamage(int damage)
+{
+    int actual = (std::max)(1, damage - def / 2);
     hp = (std::max)(0, hp - actual);
     return actual;
 }
 
 Player::Player(const std::string& name)
-    : Character(name, 50, 5, 5, 10)
+    : Character(name, 50, 5, 5, 30)
 {
 
 }
@@ -57,5 +64,12 @@ bool Player::UsePotion()
 	//  ポーションを使用したら減らす
     --potions;
     hp = (std::min)(maxHp, hp + 40);
+    return true;
+}
+bool Player::UseMagic()
+{
+
+    if (mp < 5) return false;
+    mp -= 5;
     return true;
 }
