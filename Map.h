@@ -31,6 +31,9 @@ public:
 	Stage GetStageType();
 	//	今どこのステージにいるか取得
 	int GetCurrentStage() const { return currentStage; }
+	//	ステージを直接指定する（周回・戻る用）
+	void SetStage(int stage) { currentStage = stage; }
+
 	//	最後のステージかどうか
 	bool IsLastStage() const { return currentStage >= STAGE_MAX; }
 
@@ -43,6 +46,10 @@ public:
 	//	別のクラスでも使えるよう変数を関数に入れる
 	void EnterShop() { inShop = true; }
 	void ExitShop()	 { inShop = false; }
+
+	
+	
+
 
 	//	描画
 	void Draw();

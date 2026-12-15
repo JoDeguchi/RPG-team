@@ -7,6 +7,12 @@
 void SceneGame::Enter()
 {
 	key = 0;
+	inChoose = false;
+	inReturn = false;
+	clearedStage = 0;
+	//	すべての階を未クリアにする
+	std::fill(std::begin(cleared), std::end(cleared), false);
+
 	map.Init();					//	1Fからスタート
 	player = Player("勇者");	// プレイヤーを初期化
 
@@ -40,7 +46,21 @@ const EnemyData& SceneGame::PickEnemy(int floor) const
 
 void SceneGame::StartBattle()
 {
+	inChoose = false;
+	inReturn = false;
 	map.Draw();
+
+	int floor = map.GetCurrentStage();
+
+	// 3,6,9階で倒し済み → 敵は出ず、すぐショップ
+	if (map.HasShopAfterBattle() && cleared[floor])
+	{
+		enemy.reset();
+		map.EnterShop();
+		std::cout << "ショップ：B = ポーション購入(10G) / N = 買わない" << std::endl;
+		return;
+	}
+
 	enemy = std::make_unique<Enemy>(PickEnemy(map.GetCurrentStage()));
 	std::cout << enemy->name << "が現れた！" << std::endl;
 	ShowBattleStatus();
@@ -51,9 +71,10 @@ void SceneGame::ShowBattleStatus() const
 	std::cout << "\n" << player.name << " Lv." << player.level
 		<< "  HP:" << player.hp << "/" << player.maxHp
 		<< "  ポーション:" << player.potions << "個"
-		<< "  所持金:" << player.gold << "G" << std::endl;
+		<< "  所持金:" << player.gold << "G" 
+	    << "  MP:" << player.mp << std::endl;
 	std::cout << enemy->name << "  HP:" << enemy->hp << std::endl;
-	std::cout << "A：攻撃 / P：ポーション" << std::endl;
+	std::cout << "A：攻撃 / P：ポーション / M：魔法" << std::endl;
 }
 
 void SceneGame::BattleTurn(GameManager* manager)
@@ -74,7 +95,18 @@ void SceneGame::BattleTurn(GameManager* manager)
 		}
 		std::cout << "\nポーションを使った！ HPが回復した" << std::endl;
 	}
-	else
+	else if (key == 'm' || key == 'M')
+	{
+		if(!player.UseMagic())
+		{
+			std::cout << "\nMPが足りない！" << std::endl;
+			return;   // ターンは消費しない
+		}
+		int magicDamage = 10 + std::rand() % 11; // 10〜20のダメージ
+		int actualDamage = enemy->TakeMagicDamage(magicDamage);
+		std::cout << "\n魔法を使った！ " << enemy->name << "に" << actualDamage << "ダメージ" << std::endl;
+	}
+    else
 	{
 		return;   // 他のキーは無視
 	}
@@ -114,7 +146,14 @@ void SceneGame::OnBattleWin(GameManager* manager)
 	if (player.level > prevLevel)
 		std::cout << "レベルアップ！ Lv." << player.level << std::endl;
 
+	//	リセット
 	enemy.reset();
+	//	今いる階を記録
+	int floor = map.GetCurrentStage();
+	//	これまでにクリアした階を更新
+	clearedStage = (std::max)(clearedStage, floor);
+
+	cleared[floor] = true;
 
 	// ボスを倒した → エンディング
 	if (map.IsLastStage())
@@ -147,9 +186,8 @@ void SceneGame::OnBattleWin(GameManager* manager)
 		return;
 	}
 
-	// それ以外は次の階の戦闘へ
-	map.NextStage();
-	StartBattle();
+	// それ以外 → 選択メニュー
+	ShowFloorMenu();
 }
 
 void SceneGame::Update(GameManager* manager, float deltaTime)
@@ -263,8 +301,47 @@ void SceneGame::Update(GameManager* manager, float deltaTime)
 		}*/
 
 		map.ExitShop();
-		map.NextStage();
-		StartBattle();
+		ShowFloorMenu();
+		return;
+	}
+
+	// 戻る階の選択中
+	if (inReturn)
+	{
+		int cur = map.GetCurrentStage();
+		if (key >= '1' && key < '0' + cur)      // 1 〜 cur-1
+		{
+			map.SetStage(key - '0');
+			StartBattle();
+		}
+		else if (key == 'c' || key == 'C')
+		{
+			inReturn = false;
+			ShowFloorMenu();
+		}
+		return;
+	}
+
+	// 戦闘後の選択中
+	if (inChoose)
+	{
+		int cur = map.GetCurrentStage();
+		if (key == 'n' || key == 'N')
+		{
+			map.NextStage();
+			StartBattle();
+		}
+		else if (key == 's' || key == 'S')
+		{
+			StartBattle();                       // 同じ階をもう一度
+		}
+		else if ((key == 'b' || key == 'B') && cur >= 2)
+		{
+			inChoose = false;
+			inReturn = true;
+			std::cout << "\n戻る階を数字で選んでください (1〜" << cur - 1
+				<< ") / C：キャンセル" << std::endl;
+		}
 		return;
 	}
 
@@ -273,6 +350,18 @@ void SceneGame::Update(GameManager* manager, float deltaTime)
 	{
 		BattleTurn(manager);
 	}
+}
+
+void SceneGame::ShowFloorMenu()
+{
+	inChoose = true;	//	勝利後の選択肢を表示中
+	int floor = map.GetCurrentStage();
+
+	std::cout << "\n--- " << floor << "階クリア！ 選択" << std::endl;
+	std::cout << "N：次の階へ進む" << std::endl;
+	std::cout << "S：この階をもう一度周回する" << std::endl;
+	if (floor >= 2)
+		std::cout << "B：クリア済みの階に戻る" << std::endl;
 }
 
 void SceneGame::Exit()
