@@ -277,7 +277,7 @@ void SceneGame::Update(GameManager* manager, float deltaTime)
 		else
 		{
 			return;
-		}
+		}*/
 
 		map.ExitShop();
 		ShowFloorMenu();

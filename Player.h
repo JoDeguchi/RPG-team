@@ -67,6 +67,8 @@ public:
     int gold = 0;
 
     int potions = 3;
+	int mppotions = 0;
+	int defensepotions = 0;
 
 	//  上で設定したステータスを初期値として設定する
     explicit Player(const std::string& name);
