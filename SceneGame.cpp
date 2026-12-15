@@ -165,9 +165,23 @@ void SceneGame::OnBattleWin(GameManager* manager)
 	// 3,6,9階の戦闘後 → ショップ
 	if (map.HasShopAfterBattle())
 	{
+		//----------------------------------------
+		//	ショップの処理
+		//---------------------------------------
 		map.EnterShop();
-		std::cout << "\nこの階の敵は倒し済みだ。" << std::endl;
-		std::cout << "\nショップ：B = ポーション購入(10G) / N = 買わない" << std::endl;
+		//	↓　何を買うか？の選択
+		std::cout << "\n-----[ショップ]-------------------------\n" << std::endl;
+		std::cout << "1 = ポーション(10G) |  2 = 攻撃のポーション(20G) | 3 = 防御のポーション(15G) | 4 = MPポーション" << std::endl;
+
+		//	二行目に買わない選択しを置く・
+		std::cout << "\nN = 買わない" << std::endl;
+		//	プレイヤーの所持金を表示
+		std::cout << "\n所持金: " << player.gold << "G" << std::endl;
+
+		std::cout << "\n----------------------------------------\n" << std::endl;
+
+		map.Draw();
+		return;
 		map.Draw();
 		return;
 	}
@@ -188,6 +202,7 @@ void SceneGame::Update(GameManager* manager, float deltaTime)
 	}
 
 	// ショップ中
+	
 	if (map.IsInShop())
 	{
 		//	↓ここのアイテム購入をswitch分にして管理
@@ -256,6 +271,12 @@ void SceneGame::Update(GameManager* manager, float deltaTime)
 		}
 
 		
+
+
+
+
+
+
 		/*//if (key == 'b' || key == 'B')
 		if (key == '1' || key == '!')
 		//if(key =='1'|| key == '2' || key == '3' || key == '4')
