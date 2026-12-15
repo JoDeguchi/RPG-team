@@ -15,6 +15,13 @@ private:
 
 	int key;
 
+	//	勝利後に行先を選ぶんでいるか
+	bool inChoose = false;	
+	//	戻る階を選択中か
+	bool inReturn = false;
+	//　これまでにクリアした階
+	int clearedStage = 0;
+
 	//	プレイヤーのインスタンスを作成（名前は勇者）
 	Player player{ "勇者" };
 	//	敵の配列（コンテナ）
@@ -31,6 +38,11 @@ private:
 	//	敵を階に配置
 	const EnemyData& PickEnemy(int floor) const;
 
+	// 勝利後の選択肢を表示
+	void ShowFloorMenu();         
+
+	//	各階の敵を倒したかどうか
+	bool cleared[STAGE_MAX + 1] = {};
 
 public:
 
