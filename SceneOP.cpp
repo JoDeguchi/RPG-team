@@ -5,7 +5,7 @@
 void SceneOP::Enter()
 {
 	std::cout << "タイトル画面" << std::endl;
-	std::cout << "キーを押してゲーム画面へ" << std::endl;
+	std::cout << "Enterを押してゲーム画面へ" << std::endl;
 }
 
 void SceneOP::Update(GameManager* manager, float deltaTime)
