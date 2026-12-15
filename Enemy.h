@@ -87,4 +87,10 @@ public:
 		hp = (std::max)(0, hp - actual);
 		return actual;
 	}
+	int TakeMagicDamage(int damage)
+	{
+		int actual = (std::max)(1, damage - def / 2);   // 最低1ダメージ
+		hp = (std::max)(0, hp - actual);
+		return actual;
+	}
 };

@@ -44,6 +44,8 @@ public:
 	//  ダメージを受ける時の処理
     int TakeDamage(int damage);
 
+	int TakeMagicDamage(int damage);
+
 };
 // ==============================
 
@@ -73,5 +75,8 @@ public:
 	
     //	ポーションを使う
     bool UsePotion();
+
+    bool UseMagic();
+  
 
 };
