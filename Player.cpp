@@ -57,6 +57,7 @@ void Player::GainExp(int amount)
 }
 
 
+//  ポーションを使った時の処理
 bool Player::UsePotion()
 {
 	//  ポーションがない場合は使用できない

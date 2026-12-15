@@ -38,6 +38,8 @@ public:
 	bool HasShopAfterBattle() const;  
 	//	ショップにいたらtrueを返す
 	bool IsInShop() const { return inShop; }
+
+
 	//	別のクラスでも使えるよう変数を関数に入れる
 	void EnterShop() { inShop = true; }
 	void ExitShop()	 { inShop = false; }
