@@ -167,7 +167,73 @@ void SceneGame::Update(GameManager* manager, float deltaTime)
 	{
 		//	↓ここのアイテム購入をswitch分にして管理
 		
+		if (key == 'n' || key == 'N')
+		{
+			std::cout << "\n何も買わずに出ました" << std::endl;
+		}
+		else
+		{
+			// 1〜4キー（Shift押下時の記号 ! " # $ も許可）
+			int item = 0;
+			switch (key)
+			{
+			case '1': case '!':  item = 1; break;
+			case '2': case '"':  item = 2; break;
+			case '3': case '#':  item = 3; break;
+			case '4': case '$':  item = 4; break;
+			default:
+				return;   // 無効なキーはショップに留まる
+			}
 
+			// アイテム情報（名前・価格）
+			const char* name = "";
+			int         price = 0;
+
+			switch (item)
+			{
+			case 1: name = "ポーション";   price = 10; break;
+			case 2: name = "攻撃力アップポーション";   price = 20; break;
+			case 3: name = "防御力アップポーション";   price = 15; break;
+			case 4: name = "MPポーション"; price = 15; break;
+			}
+
+			if (player.gold < price)
+			{
+				std::cout << "\nお金が足りない！" << std::endl;
+				return;   // ショップに留まる
+			}
+			player.gold -= price;
+
+			// アイテムごとの効果
+			switch (item)
+			{
+			case 1:
+				player.potions++;
+				std::cout << "\n" << name << "を購入しました！（所持:" << player.potions
+					<< "個 / 残り" << player.gold << "G）" << std::endl;
+				break;
+			case 2:
+				player.mppotions++;
+				std::cout << "\n" << name << "を購入しました！（所持:" << player.mppotions
+					<< "個 / 残り" << player.gold << "G）" << std::endl;
+				break;
+			case 3:
+				player.attack += 2;
+				std::cout << "\n" << name << "を購入しました！（攻撃力:" << player.attack
+					<< " / 残り" << player.gold << "G）" << std::endl;
+				break;
+			case 4:
+				player.defensepotions += 2;
+				std::cout << "\n" << name << "を購入しました！（防御力:" << player.defensepotions
+					<< " / 残り" << player.gold << "G）" << std::endl;
+				break;
+			}
+		}
+
+		map.ExitShop();
+		map.NextStage();
+		StartBattle();
+		return;
 
 
 
