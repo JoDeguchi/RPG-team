@@ -218,29 +218,26 @@ void SceneGame::Update(GameManager* manager, float deltaTime)
 					<< "個 / 残り" << player.gold << "G）" << std::endl;
 				break;
 			case 3:
-				player.attack += 2;
+				player.attack ++;	
 				std::cout << "\n" << name << "を購入しました！（攻撃力:" << player.attack
 					<< " / 残り" << player.gold << "G）" << std::endl;
 				break;
 			case 4:
-				player.defensepotions += 2;
+				player.defensepotions ++;
 				std::cout << "\n" << name << "を購入しました！（防御力:" << player.defensepotions
 					<< " / 残り" << player.gold << "G）" << std::endl;
 				break;
 			}
 		}
 
-		map.ExitShop();
-		map.NextStage();
-		StartBattle();
-		return;
+		
 
 
 
 
 
 
-		//if (key == 'b' || key == 'B')
+		/*//if (key == 'b' || key == 'B')
 		if (key == '1' || key == '!')
 		//if(key =='1'|| key == '2' || key == '3' || key == '4')
 		{
@@ -261,7 +258,7 @@ void SceneGame::Update(GameManager* manager, float deltaTime)
 		else
 		{
 			return;
-		}
+		}*/
 
 		map.ExitShop();
 		map.NextStage();
