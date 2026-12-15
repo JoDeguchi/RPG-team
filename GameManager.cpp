@@ -6,12 +6,15 @@ void GameManager::ChangeState(std::unique_ptr<GameState> newState)
 	{
 		currentState->Exit();
 	}
+
 	currentState = std::move(newState);
+	
 	if (currentState)
 	{
 		currentState->Enter();
 	}
 }
+
 
 void GameManager::Update(float deltaTime)
 {
