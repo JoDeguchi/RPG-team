@@ -67,6 +67,8 @@ public:
     int gold = 0;
 
     int potions = 3;
+	int mppotions = 0;
+	int defensepotions = 0;
 
     int atkpotions = 0;
 
