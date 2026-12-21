@@ -44,6 +44,9 @@ private:
 	//	各階の敵を倒したかどうか
 	bool cleared[STAGE_MAX + 1] = {};
 
+	// ショップのメニュー表示
+	void ShowShop() const;
+
 public:
 
 	void Enter() override;
