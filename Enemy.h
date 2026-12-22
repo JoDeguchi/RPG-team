@@ -78,10 +78,22 @@ public:
 		hp = (std::max)(0, hp - actual);
 		return actual;
 	}
+
+	//	
+
+
+
+
 	int TakeMagicDamage(int damage)
 	{
 		int actual = (std::max)(1, damage - def / 2);   // 最低1ダメージ
 		hp = (std::max)(0, hp - actual);
 		return actual;
+	}
+
+	int EnemySpecialAttack()
+	{
+		int specialDamage = atk * 2; // 特殊攻撃は通常攻撃の2倍のダメージ
+		return specialDamage;
 	}
 };
