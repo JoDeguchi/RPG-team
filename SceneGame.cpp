@@ -57,7 +57,18 @@ void SceneGame::Enter()
 
 	map.Init();					//	1Fからスタート
 	player = Player("勇者");	// プレイヤーを初期化
-
+	ticketCount = 0;			// チケットを初期化
+	// 引き継いだアイテムの効果を反映
+	for (const auto& item : Inventory::Instance().GetItems())
+	{
+		if (item == "神秘の薬草")        player.potions++;
+		else if (item == "力の源")   player.attack += 2;
+		else if (item == "鋼の盾") player.def += 2;
+	}
+	if (Inventory::Instance().HasRare("幸運の剣"))
+	{
+		player.attack += 10;
+	}
 	std::cout << "ゲームスタート！" << std::endl;
 	std::cout << "Enter：次の階へ / R：タイトルへ / ESC：終了" << std::endl;
 
@@ -156,6 +167,10 @@ void SceneGame::ShowBattleStatus() const
 	    << "  MP:" << player.mp << std::endl;
 
 	//	敵の名前と残りHP
+		<< "  ポーション:" << player.potions << "個"
+		<< "  所持金:" << player.gold << "G"
+		<< "  MP:" << player.mp
+		<< "  チケット:" << ticketCount << "枚" << std::endl;
 	std::cout << enemy->name << "  HP:" << enemy->hp << std::endl;
 
 	//	プレイヤーの行動
@@ -182,16 +197,16 @@ void SceneGame::BattleTurn(GameManager* manager)
 	}
 	else if (key == 'm' || key == 'M')
 	{
-		if(!player.UseMagic())
+		if (!player.UseMagic())
 		{
 			std::cout << "\nMPが足りない！" << std::endl;
 			return;   // ターンは消費しない
 		}
-		int magicDamage = 10 + std::rand() % 11; // 10〜20のダメージ
-		int actualDamage = enemy->TakeMagicDamage(magicDamage);
+		//int magicDamage = 10 + std::rand() % 11; // 10〜20のダメージ
+		int actualDamage = enemy->TakeMagicDamage(player.attack);
 		std::cout << "\n魔法を使った！ " << enemy->name << "に" << actualDamage << "ダメージ" << std::endl;
 	}
-    else
+	else
 	{
 		return;   // 他のキーは無視
 	}
@@ -204,9 +219,28 @@ void SceneGame::BattleTurn(GameManager* manager)
 	}
 
 	// --- 敵のターン ---
+
+
 	int dmg = player.TakeDamage(enemy->atk);
-	std::cout << enemy->name << "の攻撃！ "
-		<< player.name << "は" << dmg << "ダメージ受けた" << std::endl;
+
+	//敵の特殊攻撃の確率を設定（例: 20%の確率で特殊攻撃）
+	if (std::rand() % 100 < 20) // 20%の確率
+	{
+		int specialDmg = enemy->EnemySpecialAttack();
+		dmg = player.TakeDamage(specialDmg);
+		std::cout << enemy->name << "の特殊攻撃！ "
+			<< player.name << "は" << dmg << "ダメージ受けた" << std::endl;
+	}else
+	{
+		// 通常攻撃
+		std::cout << enemy->name << "の攻撃！ "
+			<< player.name << "は" << dmg << "ダメージ受けた" << std::endl;
+	}
+	
+	//	敵のターン(魔王の専用)
+
+
+
 
 	// プレイヤーが倒れた？
 	if (!player.IsAlive())
@@ -222,8 +256,15 @@ void SceneGame::BattleTurn(GameManager* manager)
 void SceneGame::OnBattleWin(GameManager* manager)
 {
 	std::cout << "\n" << enemy->name << "を倒した！" << std::endl;
-	std::cout << enemy->exp << "EXPと" << 
+	std::cout << enemy->exp << "EXPと" <<
 		enemy->gold << "Gを手に入れた" << std::endl;
+
+	//	確率でチケットを入手
+	if (enemy->DropTicket())
+	{
+		ticketCount++;
+		std::cout << "チケットを手に入れた！（所持:" << ticketCount << "枚）" << std::endl;
+	}
 
 	int prevLevel = player.level;
 	player.gold += enemy->gold;
@@ -260,6 +301,30 @@ void SceneGame::OnBattleWin(GameManager* manager)
 	ShowFloorMenu();
 }
 
+void SceneGame::ShowShop() const
+{
+	// 9階はチケットショップ
+	if (map.GetCurrentStage() == 9)
+	{
+		std::cout << "\n-----[チケットショップ]-----------------\n" << std::endl;
+		int no = 1;
+		for (const auto& item : ticketItems)
+			std::cout << no++ << " = " << item.name << "(" << item.price << "枚)" << std::endl;
+		std::cout << "\n1〜3以外のキー = ショップを出る" << std::endl;
+		std::cout << "\n所持チケット: " << ticketCount << "枚" << std::endl;
+		std::cout << "\n----------------------------------------\n" << std::endl;
+		return;
+	}
+
+	std::cout << "\n-----[ショップ]-------------------------\n" << std::endl;
+	std::cout << "1 = ポーション(10G) | 2 = 攻撃力アップ +3(20G) | 3 = 防御力アップ +3(15G) | 4 = MP回復 +15(15G)" << std::endl;
+	std::cout << "\n1から4以外のキー = ショップを出る" << std::endl;
+	std::cout << "\n所持金: " << player.gold << "G"
+		<< "  攻撃:" << player.attack
+		<< "  防御:" << player.def
+		<< "  MP:" << player.mp << std::endl;
+	std::cout << "\n----------------------------------------\n" << std::endl;
+}
 
 void SceneGame::Update(GameManager* manager, float deltaTime)
 {
@@ -274,6 +339,7 @@ void SceneGame::Update(GameManager* manager, float deltaTime)
 
 
 	// ショップ・神殿中
+	// ショップ中
 	if (map.IsInShop())
 	{
 		if (key == 0) return;   // キー入力なしなら何もしない
@@ -291,6 +357,11 @@ void SceneGame::Update(GameManager* manager, float deltaTime)
 
 		// 商品に対応しないキー → ショップを出る
 		if (index < 0 || index >= static_cast<int>(items.size()))
+		// 9階のチケットショップには4番がない
+		if (map.GetCurrentStage() == 9 && item == 4) item = 0;
+
+		// 1〜4以外のキー → ショップを出る
+		if (item == 0)
 		{
 			std::cout << "\n外に出ました" << std::endl;
 			map.ExitShop();
@@ -300,6 +371,37 @@ void SceneGame::Update(GameManager* manager, float deltaTime)
 
 		//	短縮
 		const ShopItem& item = items[index];
+		// 9階：チケットで交換
+		if (map.GetCurrentStage() == 9)
+		{
+			const TicketItem& t = ticketItems[item - 1];
+			if (ticketCount < t.price)
+			{
+				std::cout << "\nチケットが足りない！" << std::endl;
+			}
+			else
+			{
+				ticketCount -= t.price;
+				player.attack += t.atk;
+				player.def += t.def;
+				player.maxHp += t.hp;
+				player.hp += t.hp;
+				std::cout << "\n" << t.name << "を手に入れた！" << std::endl;
+			}
+			ShowShop();
+			return;
+		}
+
+		// アイテム情報（名前・価格）
+		const char* name = "";
+		int         price = 0;
+		switch (item)
+		{
+		case 1: name = "ポーション";             price = 10; break;
+		case 2: name = "攻撃力アップポーション"; price = 20; break;
+		case 3: name = "防御力アップポーション"; price = 15; break;
+		case 4: name = "MPポーション";           price = 15; break;
+		}
 
 
 		if (player.gold < item.price)
@@ -429,6 +531,6 @@ void SceneGame::ShowFloorMenu()
 
 void SceneGame::Exit()
 {
-	if (key == 'r'||key=='R')
+	if (key == 'r' || key == 'R')
 		std::cout << "\nタイトル画面に戻る" << std::endl;
 }
