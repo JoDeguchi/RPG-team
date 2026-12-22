@@ -1,6 +1,5 @@
-#pragma once
+﻿#pragma once
 #include "GameState.h"
-
 
 class GameManager;
 
