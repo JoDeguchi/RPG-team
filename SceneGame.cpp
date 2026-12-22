@@ -132,9 +132,28 @@ void SceneGame::BattleTurn(GameManager* manager)
 	}
 
 	// --- 敵のターン ---
+
+
 	int dmg = player.TakeDamage(enemy->atk);
-	std::cout << enemy->name << "の攻撃！ "
-		<< player.name << "は" << dmg << "ダメージ受けた" << std::endl;
+
+	//敵の特殊攻撃の確率を設定（例: 20%の確率で特殊攻撃）
+	if (std::rand() % 100 < 20) // 20%の確率
+	{
+		int specialDmg = enemy->EnemySpecialAttack();
+		dmg = player.TakeDamage(specialDmg);
+		std::cout << enemy->name << "の特殊攻撃！ "
+			<< player.name << "は" << dmg << "ダメージ受けた" << std::endl;
+	}else
+	{
+		// 通常攻撃
+		std::cout << enemy->name << "の攻撃！ "
+			<< player.name << "は" << dmg << "ダメージ受けた" << std::endl;
+	}
+	
+	//	敵のターン(魔王の専用)
+
+
+
 
 	// プレイヤーが倒れた？
 	if (!player.IsAlive())
@@ -211,9 +230,12 @@ void SceneGame::ShowShop() const
 	}
 
 	std::cout << "\n-----[ショップ]-------------------------\n" << std::endl;
-	std::cout << "1 = ポーション(10G) | 2 = 攻撃のポーション(20G) | 3 = 防御のポーション(15G) | 4 = MPポーション(15G)" << std::endl;
-	std::cout << "\n1〜4以外のキー = ショップを出る" << std::endl;
-	std::cout << "\n所持金: " << player.gold << "G" << std::endl;
+	std::cout << "1 = ポーション(10G) | 2 = 攻撃力アップ +3(20G) | 3 = 防御力アップ +3(15G) | 4 = MP回復 +15(15G)" << std::endl;
+	std::cout << "\n1から4以外のキー = ショップを出る" << std::endl;
+	std::cout << "\n所持金: " << player.gold << "G"
+		<< "  攻撃:" << player.attack
+		<< "  防御:" << player.def
+		<< "  MP:" << player.mp << std::endl;
 	std::cout << "\n----------------------------------------\n" << std::endl;
 }
 
@@ -288,15 +310,26 @@ void SceneGame::Update(GameManager* manager, float deltaTime)
 		case 4: name = "MPポーション";           price = 15; break;
 		}
 
+		const int MP_MAX = 30;   // レベルアップ時の mp = 30 と同じ値
+
 		if (player.gold < price)
 		{
 			std::cout << "\nお金が足りない！" << std::endl;
 			ShowShop();
 			return;   // ショップに留まる
 		}
+
+		// MPが満タンなら、お金を払う前に断る
+		if (item == 4 && player.mp >= MP_MAX)
+		{
+			std::cout << "\nMPは満タンです" << std::endl;
+			ShowShop();
+			return;
+		}
+
 		player.gold -= price;
 
-		// アイテムごとの効果（元のコードのまま）
+		// アイテムごとの効果
 		switch (item)
 		{
 		case 1:
@@ -305,18 +338,18 @@ void SceneGame::Update(GameManager* manager, float deltaTime)
 				<< "個 / 残り" << player.gold << "G）" << std::endl;
 			break;
 		case 2:
-			player.mppotions++;
-			std::cout << "\n" << name << "を購入しました！（所持:" << player.mppotions
-				<< "個 / 残り" << player.gold << "G）" << std::endl;
-			break;
-		case 3:
-			player.attack++;
+			player.attack += 3;
 			std::cout << "\n" << name << "を購入しました！（攻撃力:" << player.attack
 				<< " / 残り" << player.gold << "G）" << std::endl;
 			break;
+		case 3:
+			player.def += 3;
+			std::cout << "\n" << name << "を購入しました！（防御力:" << player.def
+				<< " / 残り" << player.gold << "G）" << std::endl;
+			break;
 		case 4:
-			player.defensepotions++;
-			std::cout << "\n" << name << "を購入しました！（防御力:" << player.defensepotions
+			player.mp = (std::min)(MP_MAX, player.mp + 15);
+			std::cout << "\n" << name << "を購入しました！（MP:" << player.mp
 				<< " / 残り" << player.gold << "G）" << std::endl;
 			break;
 		}
