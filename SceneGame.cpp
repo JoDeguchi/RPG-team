@@ -48,7 +48,6 @@ void SceneGame::StartBattle()
 {
 	inChoose = false;
 	inReturn = false;
-	map.Draw();
 
 	int floor = map.GetCurrentStage();
 
@@ -56,12 +55,14 @@ void SceneGame::StartBattle()
 	if (map.HasShopAfterBattle() && cleared[floor])
 	{
 		enemy.reset();
-		map.EnterShop();
-		std::cout << "ショップ：B = ポーション購入(10G) / N = 買わない" << std::endl;
+		map.EnterShop();   // Draw より先に呼ぶ(「ショップ」と表示させるため)
+		map.Draw();
+		ShowShop();
 		return;
 	}
 
-	enemy = std::make_unique<Enemy>(PickEnemy(map.GetCurrentStage()));
+	map.Draw();
+	enemy = std::make_unique<Enemy>(PickEnemy(floor));
 	std::cout << enemy->name << "が現れた！" << std::endl;
 	ShowBattleStatus();
 }
@@ -71,9 +72,10 @@ void SceneGame::ShowBattleStatus() const
 	std::cout << "\n" << player.name << " Lv." << player.level
 		<< "  HP:" << player.hp << "/" << player.maxHp
 		<< "  ポーション:" << player.potions << "個"
-		<< "  所持金:" << player.gold << "G" << std::endl;
+		<< "  所持金:" << player.gold << "G" 
+	    << "  MP:" << player.mp << std::endl;
 	std::cout << enemy->name << "  HP:" << enemy->hp << std::endl;
-	std::cout << "A：攻撃 / P：ポーション" << std::endl;
+	std::cout << "A：攻撃 / P：ポーション / M：魔法" << std::endl;
 }
 
 void SceneGame::BattleTurn(GameManager* manager)
@@ -94,7 +96,18 @@ void SceneGame::BattleTurn(GameManager* manager)
 		}
 		std::cout << "\nポーションを使った！ HPが回復した" << std::endl;
 	}
-	else
+	else if (key == 'm' || key == 'M')
+	{
+		if(!player.UseMagic())
+		{
+			std::cout << "\nMPが足りない！" << std::endl;
+			return;   // ターンは消費しない
+		}
+		//int magicDamage = 10 + std::rand() % 11; // 10〜20のダメージ
+		int actualDamage = enemy->TakeMagicDamage(player.attack);
+		std::cout << "\n魔法を使った！ " << enemy->name << "に" << actualDamage << "ダメージ" << std::endl;
+	}
+    else
 	{
 		return;   // 他のキーは無視
 	}
@@ -154,14 +167,22 @@ void SceneGame::OnBattleWin(GameManager* manager)
 	if (map.HasShopAfterBattle())
 	{
 		map.EnterShop();
-		std::cout << "\nこの階の敵は倒し済みだ。" << std::endl;
-		std::cout << "\nショップ：B = ポーション購入(10G) / N = 買わない" << std::endl;
 		map.Draw();
+		ShowShop();
 		return;
 	}
 
 	// それ以外 → 選択メニュー
 	ShowFloorMenu();
+}
+
+void SceneGame::ShowShop() const
+{
+	std::cout << "\n-----[ショップ]-------------------------\n" << std::endl;
+	std::cout << "1 = ポーション(10G) | 2 = 攻撃のポーション(20G) | 3 = 防御のポーション(15G) | 4 = MPポーション(15G)" << std::endl;
+	std::cout << "\n1〜4以外のキー = ショップを出る" << std::endl;
+	std::cout << "\n所持金: " << player.gold << "G" << std::endl;
+	std::cout << "\n----------------------------------------\n" << std::endl;
 }
 
 void SceneGame::Update(GameManager* manager, float deltaTime)
@@ -176,31 +197,77 @@ void SceneGame::Update(GameManager* manager, float deltaTime)
 	}
 
 	// ショップ中
+	
+	// ショップ中
 	if (map.IsInShop())
 	{
-		if (key == 'b' || key == 'B')
+		if (key == 0) return;   // キー入力なしなら何もしない
+
+		// 1〜4キー（Shift押下時の記号 ! " # $ も許可）
+		int item = 0;
+		switch (key)
 		{
-			if (player.gold < 10)
-			{
-				std::cout << "\nお金が足りない！" << std::endl;
-				return;   // ショップに留まる
-			}
-			player.gold -= 10;
-			player.potions++;
-			std::cout << "\nポーションを購入しました！（所持:" << player.potions
-				<< "個 / 残り" << player.gold << "G）" << std::endl;
+		case '1': case '!':  item = 1; break;
+		case '2': case '"':  item = 2; break;
+		case '3': case '#':  item = 3; break;
+		case '4': case '$':  item = 4; break;
+		default:             item = 0; break;   // それ以外 → ショップを出る
 		}
-		else if (key == 'n' || key == 'N')
+
+		// 1〜4以外のキー → ショップを出る
+		if (item == 0)
 		{
-			std::cout << "\n何も買わずに出ました" << std::endl;
-		}
-		else
-		{
+			std::cout << "\nショップを出ました" << std::endl;
+			map.ExitShop();
+			ShowFloorMenu();
 			return;
 		}
 
-		map.ExitShop();
-		ShowFloorMenu();
+		// アイテム情報（名前・価格）
+		const char* name = "";
+		int         price = 0;
+		switch (item)
+		{
+		case 1: name = "ポーション";             price = 10; break;
+		case 2: name = "攻撃力アップポーション"; price = 20; break;
+		case 3: name = "防御力アップポーション"; price = 15; break;
+		case 4: name = "MPポーション";           price = 15; break;
+		}
+
+		if (player.gold < price)
+		{
+			std::cout << "\nお金が足りない！" << std::endl;
+			ShowShop();
+			return;   // ショップに留まる
+		}
+		player.gold -= price;
+
+		// アイテムごとの効果（元のコードのまま）
+		switch (item)
+		{
+		case 1:
+			player.potions++;
+			std::cout << "\n" << name << "を購入しました！（所持:" << player.potions
+				<< "個 / 残り" << player.gold << "G）" << std::endl;
+			break;
+		case 2:
+			player.mppotions++;
+			std::cout << "\n" << name << "を購入しました！（所持:" << player.mppotions
+				<< "個 / 残り" << player.gold << "G）" << std::endl;
+			break;
+		case 3:
+			player.attack++;
+			std::cout << "\n" << name << "を購入しました！（攻撃力:" << player.attack
+				<< " / 残り" << player.gold << "G）" << std::endl;
+			break;
+		case 4:
+			player.defensepotions++;
+			std::cout << "\n" << name << "を購入しました！（防御力:" << player.defensepotions
+				<< " / 残り" << player.gold << "G）" << std::endl;
+			break;
+		}
+
+		ShowShop();   // 購入後もショップを表示し続ける
 		return;
 	}
 
