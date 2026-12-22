@@ -91,6 +91,12 @@ public:
 	//	特殊攻撃のダメージ（仮：攻撃力の1.5倍）
 	int EnemySpecialAttack() const { return atk + atk / 2; }
 
+	int EnemyChargeAttack()
+	{
+		int chargeDamage = atk * 3; // チャージ攻撃は通常攻撃の3倍のダメージ
+		return chargeDamage;
+	}
+
 	//	ダメージを受ける（計算）
 	int TakeDamage(int damage)
 	{
@@ -116,7 +122,6 @@ public:
 		return RollPercent(ticketRate);
 	}
 
-	
 
 private:
 	//　倒れていたら抽選して、当たれば枚数を増やす
@@ -200,9 +205,5 @@ inline void TicketShop(int& tickets, int& atk, int& def, int& hp)
 		cout << item.name << "を手に入れた！\n";
 	}
 
-	int EnemyChargeAttack()
-	{
-		int chargeDamage = atk * 3; // チャージ攻撃は通常攻撃の3倍のダメージ
-		return chargeDamage;
-	}
+	
 };
