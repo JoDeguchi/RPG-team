@@ -116,6 +116,11 @@ public:
 		return RollPercent(ticketRate);
 	}
 
+	int EnemyChargeAttack()
+	{
+		int chargeDamage = atk * 3; // チャージ攻撃は通常攻撃の3倍のダメージ
+		return chargeDamage;
+	}
 	
 
 private:
@@ -200,9 +205,5 @@ inline void TicketShop(int& tickets, int& atk, int& def, int& hp)
 		cout << item.name << "を手に入れた！\n";
 	}
 
-	int EnemyChargeAttack()
-	{
-		int chargeDamage = atk * 3; // チャージ攻撃は通常攻撃の3倍のダメージ
-		return chargeDamage;
-	}
+	
 };
