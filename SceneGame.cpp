@@ -21,7 +21,7 @@ namespace
 	};
 
 
-	// 階ごとの商品一覧（9階は神殿なので空）
+	// 階ごとの商品販売を分ける（9階は神殿（仮）なので空）
 	std::vector<ShopItem> GetShopItems(int floor)
 	{
 		switch (floor)

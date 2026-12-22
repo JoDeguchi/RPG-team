@@ -4,7 +4,7 @@
 void Map::Init()
 {
 	//	ステージ１Fから開始
-	currentStage =1 ;
+	currentStage = 1;
 	inShop = false;	
 }
 
