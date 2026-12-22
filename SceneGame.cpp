@@ -15,7 +15,17 @@ void SceneGame::Enter()
 
 	map.Init();					//	1Fからスタート
 	player = Player("勇者");	// プレイヤーを初期化
-
+	// 引き継いだアイテムの効果を反映
+		for (const auto& item : Inventory::Instance().GetItems())
+		{
+			if (item == "回復薬")        player.potions++;
+			else if (item == "力の種")   player.attack += 2;
+			else if (item == "守りの盾") player.def += 2;
+		}
+	if (Inventory::Instance().HasRare("勇者の剣"))
+	{
+		player.attack += 10;
+	}
 	std::cout << "ゲームスタート！" << std::endl;
 	std::cout << "Enter：次の階へ / R：タイトルへ / ESC：終了" 
 		<< std::endl;

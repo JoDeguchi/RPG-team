@@ -34,8 +34,14 @@ namespace
 		std::uniform_int_distribution<std::size_t> pick(0, table.size() - 1);
 		const std::string& item = table[pick(rng)];
 
-		Inventory::Instance().Add(item);
-		std::cout << item << "を手に入れた！" << std::endl;
+		if (Inventory::Instance().Add(item))
+		{
+			std::cout << item << "を手に入れた！" << std::endl;
+		}
+		else
+		{
+			std::cout << item << "はこれ以上持てない（上限3個）" << std::endl;
+		}
 	}
 }
 
@@ -63,22 +69,3 @@ void SceneED::Exit()
 {
 	std::cout << "↓" << std::endl;
 }
-//void SceneED::Enter()
-//{
-//	std::cout << "勝利！！" << std::endl;
-//	std::cout << "キーを押してタイトルへ" << std::endl;
-//}
-//
-//void SceneED::Update(GameManager* manager, float deltaTime)
-//{
-//	if (manager->GetLastKey() == '\r')
-//	{
-//		manager->ChangeState(std::make_unique<SceneOP>());
-//		return;
-//	}
-//}
-//
-//void SceneED::Exit()
-//{
-//	std::cout << "↓" << std::endl;
-//}
