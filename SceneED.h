@@ -1,7 +1,6 @@
 #pragma once
 #include "GameState.h"
 #include <algorithm>
-#include <fstream>
 #include <string>
 #include <vector>
 
@@ -24,7 +23,6 @@ public:
 	{
 		if (IsFull(item)) return false;
 		items.push_back(item);
-		Save();
 		return true;
 	}
 
@@ -40,7 +38,6 @@ public:
 	{
 		if (HasRare(item)) return;
 		rareItems.push_back(item);
-		Save();
 	}
 
 	bool HasRare(const std::string& item) const
@@ -51,27 +48,7 @@ public:
 	const std::vector<std::string>& GetRareItems() const { return rareItems; }
 
 private:
-	Inventory() { Load(); } // 起動後、最初に使うときに読み込む
-
-	// 1行に1個。N＝通常、R＝レア
-	void Save() const
-	{
-		std::ofstream file("inventory.txt");
-		for (const auto& item : items)     file << "N " << item << '\n';
-		for (const auto& item : rareItems) file << "R " << item << '\n';
-	}
-
-	void Load()
-	{
-		std::ifstream file("inventory.txt"); // 無ければ何も読まない
-		std::string line;
-		while (std::getline(file, line))
-		{
-			if (line.size() < 3) continue;
-			if (line[0] == 'N' && !IsFull(line.substr(2))) items.push_back(line.substr(2));
-			if (line[0] == 'R') rareItems.push_back(line.substr(2));
-		}
-	}
+	Inventory() = default;
 	std::vector<std::string> items;
 	std::vector<std::string> rareItems;
 };

@@ -25,12 +25,13 @@ namespace
 		std::bernoulli_distribution rare(RARE_RATE);
 		if (rare(rng))
 		{
-			Inventory::Instance().AddRare("勇者の剣");
-			std::cout << "レアアイテム「勇者の剣」を手に入れた！" << std::endl;
+			//勇者の剣
+			Inventory::Instance().AddRare("幸運の剣");
+			std::cout << "レアアイテム「幸運の剣」を手に入れた！" << std::endl;
 			return;
 		}
-
-		const std::vector<std::string> table = { "回復薬", "力の種", "守りの盾" };
+		//回復薬、力の種、守りの盾
+		const std::vector<std::string> table = { "神秘の薬草", "力の源", "鋼の盾" };
 		std::uniform_int_distribution<std::size_t> pick(0, table.size() - 1);
 		const std::string& item = table[pick(rng)];
 
