@@ -138,7 +138,20 @@ void SceneGame::BattleTurn(GameManager* manager)
 			<< player.name << "は" << dmg << "ダメージ受けた" << std::endl;
 	}
 	
-	//	敵のターン(魔王の専用)
+	////	敵のターン(魔王の専用)
+	//
+	//// 30%の確率で
+	//if (std::rand() % 100 < 30)
+	//{
+	//	int 
+	//}
+	//
+	////	HPが75%以下の時
+	//if()
+
+	////	HPが50%以下の時
+	//if()
+
 
 
 

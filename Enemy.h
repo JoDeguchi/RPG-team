@@ -96,4 +96,36 @@ public:
 		int specialDamage = atk * 2; // 特殊攻撃は通常攻撃の2倍のダメージ
 		return specialDamage;
 	}
+
+	//	魔王の行動分岐
+	
+	//	魔王のHP回復行動
+	int Boss_Healaction()
+	{
+		//	HP20回復
+		hp += 20;
+		return hp;
+	}
+
+	//	魔王の防御力アップ
+	int Boss_Protect()
+	{
+		//	防御力を1.2倍にする
+		def += def * 1.2;
+		return def;
+
+	}
+	
+	//	ダメージの振れ幅が大きい攻撃
+	int Boss_Randattack()
+	{
+		//　攻撃力0.5～1.5倍のダメージを与える
+		int RandDamage = atk / 50 + std::rand() % 100;
+
+		return RandDamage;
+	}
+
+
+
+
 };
