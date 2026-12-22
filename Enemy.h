@@ -88,6 +88,9 @@ public:
 	//	敵が生きているか
 	bool IsAlive() const { return hp > 0; }
 
+	//	特殊攻撃のダメージ（仮：攻撃力の1.5倍）
+	int EnemySpecialAttack() const { return atk + atk / 2; }
+
 	//	ダメージを受ける（計算）
 	int TakeDamage(int damage)
 	{
@@ -112,6 +115,8 @@ public:
 		ticketRolled = true;
 		return RollPercent(ticketRate);
 	}
+
+	
 
 private:
 	//　倒れていたら抽選して、当たれば枚数を増やす
