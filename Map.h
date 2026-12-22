@@ -47,11 +47,8 @@ public:
 	void EnterShop() { inShop = true; }
 	void ExitShop()	 { inShop = false; }
 
-	
-	
 
-
-	//	描画
+	//	現在地が戦闘かショップかボスかを文字として表示する
 	void Draw();
 
 };
