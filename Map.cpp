@@ -8,6 +8,29 @@ void Map::Init()
 	inShop = false;	
 }
 
+void Map::Draw()
+{
+	std::cout << "\n現在のステージ: " << currentStage <<"F" <<std::endl;
+
+	//	ステージタイプの表示
+	switch (GetStageType())
+	{
+		case Stage::Battle:
+			std::cout << "戦闘" << std::endl;
+			break;
+		case Stage::Shop:
+			std::cout << "ショップ" << std::endl;
+			break;
+		case Stage::BossBattle:
+			std::cout << "ボス戦" << std::endl;
+			break;
+		case Stage::Temple:
+			std::cout << "神殿" << std::endl;
+	}
+
+
+}
+
 bool Map::NextStage()
 {
 	//	最後のステージなら進めない
@@ -23,47 +46,20 @@ bool Map::NextStage()
 
 Stage Map::GetStageType()
 {
-	//	ステージによって、戦闘かショップかボス戦かを返す
-	// ショップ中ならショップ
-	if (inShop)
-		return Stage::Shop;
+	// ショップ階ならショップ
+	if (inShop) { return Stage::Shop; }
+	//	9階なら神殿
+	else if (currentStage == 9) { return Stage::Temple; }
+	//	10階ならボス戦
+	else if (currentStage == STAGE_MAX) { return Stage::BossBattle; }
+	//	通常バトル	
+	else { return Stage::Battle; }
 
-	if (currentStage == STAGE_MAX)
-		return Stage::BossBattle;
-
-	return Stage::Battle;
-}	
-
-// 3, 6, 9階の戦闘後にショップ
-bool Map::HasShopAfterBattle() const
-{
-	return (currentStage == 3 || currentStage == 6 || currentStage == 9);
 }
 
-void Map::Draw()
+bool Map::HasShopAfterBattle() const
 {
-	std::cout << "\n現在のステージ: " << currentStage <<"F" <<std::endl;
-
-	//	ステージタイプの表示
-	switch (GetStageType())
-	{
-		case Stage::Battle:
-			std::cout << "戦闘" << std::endl;
-			break;
-		case Stage::Shop:
-			if (currentStage == 9)
-			{
-				std::cout << "神殿" << std::endl;
-			}
-			else
-			{
-				std::cout << "ショップ" << std::endl;
-			}
-			
-			break;
-		case Stage::BossBattle:
-			std::cout << "ボス戦" << std::endl;
-			break;
-	}
+	//	３Fと６Fが戦闘後にショップ
+	return (currentStage == 3 || currentStage == 6);
 }
 

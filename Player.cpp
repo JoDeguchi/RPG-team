@@ -1,6 +1,5 @@
 ﻿#include "Player.h"
 
-//  プレイヤーのステータスの初期値
 Character::Character(
  
     const std::string & n,
@@ -17,16 +16,13 @@ Character::Character(
     
 {}
 
-//  プレイヤーが生きているかどうか
-    bool Character::IsAlive() const
+bool Character::IsAlive() const
 {
     return hp > 0;
 }
 
-//  プレイヤーがダメージを受ける時の処理
 int Character::TakeDamage(int damage)
 {
-
     int actual = (std::max)(1, damage - def);
     hp = (std::max)(0, hp - actual);
     return actual;

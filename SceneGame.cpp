@@ -6,7 +6,7 @@
 
 namespace
 {
-	//	ショップアイテム一覧
+	//	ショップアイテム一覧　｛HPポーション、MPポーション、力のポーション、シールドポーション｝
 	enum class ShopItemType {HpPotion,MpPotion,AtkUp,DefUp};
 
 	//	アイテムは複数あるので構造体でデータをまとめる
