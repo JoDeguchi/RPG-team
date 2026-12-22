@@ -121,8 +121,21 @@ void SceneGame::BattleTurn(GameManager* manager)
 
 	// --- 敵のターン ---
 	int dmg = player.TakeDamage(enemy->atk);
-	std::cout << enemy->name << "の攻撃！ "
-		<< player.name << "は" << dmg << "ダメージ受けた" << std::endl;
+	//敵の特殊攻撃の確率を設定（例: 20%の確率で特殊攻撃）
+	if (std::rand() % 100 < 20) // 20%の確率
+	{
+		int specialDmg = enemy->EnemySpecialAttack();
+		dmg = player.TakeDamage(specialDmg);
+		std::cout << enemy->name << "の特殊攻撃！ "
+			<< player.name << "は" << dmg << "ダメージ受けた" << std::endl;
+	}else
+	{
+		// 通常攻撃
+		
+		std::cout << enemy->name << "の攻撃！ "
+			<< player.name << "は" << dmg << "ダメージ受けた" << std::endl;
+	}
+	
 
 	// プレイヤーが倒れた？
 	if (!player.IsAlive())
