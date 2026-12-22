@@ -82,8 +82,8 @@ void SceneGame::BattleTurn(GameManager* manager)
 			std::cout << "\nMPが足りない！" << std::endl;
 			return;   // ターンは消費しない
 		}
-		int magicDamage = 10 + std::rand() % 11; // 10〜20のダメージ
-		int actualDamage = enemy->TakeMagicDamage(magicDamage);
+		//int magicDamage = 10 + std::rand() % 11; // 10〜20のダメージ
+		int actualDamage = enemy->TakeMagicDamage(player.attack);
 		std::cout << "\n魔法を使った！ " << enemy->name << "に" << actualDamage << "ダメージ" << std::endl;
 	}
     else
