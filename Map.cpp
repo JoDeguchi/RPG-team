@@ -4,7 +4,7 @@
 void Map::Init()
 {
 	//	ステージ１Fから開始
-	currentStage = 1;
+	currentStage =1 ;
 	inShop = false;	
 }
 
@@ -48,13 +48,21 @@ void Map::Draw()
 	switch (GetStageType())
 	{
 		case Stage::Battle:
-			std::cout << "ステージタイプ: 戦闘" << std::endl;
+			std::cout << "戦闘" << std::endl;
 			break;
 		case Stage::Shop:
-			std::cout << "ステージタイプ: ショップ" << std::endl;
+			if (currentStage == 9)
+			{
+				std::cout << "神殿" << std::endl;
+			}
+			else
+			{
+				std::cout << "ショップ" << std::endl;
+			}
+			
 			break;
 		case Stage::BossBattle:
-			std::cout << "ステージタイプ: ボス戦" << std::endl;
+			std::cout << "ボス戦" << std::endl;
 			break;
 	}
 }
