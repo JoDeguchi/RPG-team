@@ -90,4 +90,10 @@ public:
 		int specialDamage = atk * 2; // 特殊攻撃は通常攻撃の2倍のダメージ
 		return specialDamage;
 	}
+
+	int EnemyChargeAttack()
+	{
+		int chargeDamage = atk * 3; // チャージ攻撃は通常攻撃の3倍のダメージ
+		return chargeDamage;
+	}
 };

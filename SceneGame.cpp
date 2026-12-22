@@ -78,6 +78,8 @@ void SceneGame::ShowBattleStatus() const
 	std::cout << "A：攻撃 / P：ポーション / M：魔法" << std::endl;
 }
 
+bool isCharging = false; // チャージ中かどうかのフラグ
+
 void SceneGame::BattleTurn(GameManager* manager)
 {
 	// --- プレイヤーのターン ---
@@ -119,23 +121,40 @@ void SceneGame::BattleTurn(GameManager* manager)
 		return;
 	}
 
+
 	// --- 敵のターン ---
-	int dmg = player.TakeDamage(enemy->atk);
-	//敵の特殊攻撃の確率を設定（例: 20%の確率で特殊攻撃）
-	if (std::rand() % 100 < 20) // 20%の確率
-	{
-		int specialDmg = enemy->EnemySpecialAttack();
-		dmg = player.TakeDamage(specialDmg);
-		std::cout << enemy->name << "の特殊攻撃！ "
+	if (isCharging) {
+		// 前のターンに力を溜めていたら、最優先で確定発動
+		int chargeDmg = enemy->EnemyChargeAttack();
+		int dmg = player.TakeDamage(chargeDmg);
+		std::cout << enemy->name << "のチャージ攻撃！ "
 			<< player.name << "は" << dmg << "ダメージ受けた" << std::endl;
-	}else
-	{
-		// 通常攻撃
-		
-		std::cout << enemy->name << "の攻撃！ "
-			<< player.name << "は" << dmg << "ダメージ受けた" << std::endl;
+
+		isCharging = false; // 攻撃したら状態をリセット
 	}
-	
+	else {
+		// チャージ中でなければ、1回だけ乱数を引いて行動を抽選（0〜99）
+		int r = std::rand() % 100;
+
+		if (r < 50) {
+			// 0〜49（50%の確率で通常攻撃）
+			int dmg = player.TakeDamage(enemy->atk);
+			std::cout << enemy->name << "の攻撃！ "
+				<< player.name << "は" << dmg << "ダメージ受けた" << std::endl;
+		}
+		else if (r < 80) {
+			// 50〜79（30%の確率で特殊攻撃）
+			int specialDmg = enemy->EnemySpecialAttack();
+			int dmg = player.TakeDamage(specialDmg);
+			std::cout << enemy->name << "の特殊攻撃！ "
+				<< player.name << "は" << dmg << "ダメージ受けた" << std::endl;
+		}
+		else {
+			// 80〜99（残り20%の確率で力を溜める）
+			std::cout << enemy->name << "は力を溜めている… " << std::endl;
+			isCharging = true;
+		}
+	}
 
 	// プレイヤーが倒れた？
 	if (!player.IsAlive())
