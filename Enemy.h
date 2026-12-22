@@ -206,4 +206,28 @@ inline void TicketShop(int& tickets, int& atk, int& def, int& hp)
 	}
 
 	
+	//	魔王の行動分岐
+
+	//	魔王のHP回復行動
+	int Boss_Healaction()
+	{
+		//	HP20回復
+		hp += 20;
+		return hp;
+	}
+
+	//	魔王の防御力アップ
+	int Boss_Protect()
+	{
+		//	防御力を1.2倍にする
+		def += def * 1.2;
+
+		//	一回使うと使わないようにするため
+		Boss_Useprotect = true;
+
+		return def;
+
+
+
+	}
 };
